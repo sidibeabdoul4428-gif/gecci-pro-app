@@ -37,7 +37,11 @@
 <body class="bg-gray-100">
 <div id="root"></div>
 <script>
-  window.GECCI_DEFAULT_API_BASE = (location.protocol === "file:" ? "http://localhost:4000/api" : location.origin.replace(/:\d+$/, ":4000") + "/api");
+  window.GECCI_DEFAULT_API_BASE = (
+    location.hostname === "gecci-pro-frontend.onrender.com"
+      ? "https://gecci-pro-backend.onrender.com/api"
+      : (location.protocol === "file:" ? "http://localhost:4000/api" : location.origin.replace(/:\d+$/, ":4000") + "/api")
+  );
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
